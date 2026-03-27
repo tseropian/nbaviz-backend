@@ -41,4 +41,44 @@ export default `
     lowTeams: [String],
 
   },
+
+  type RosterTenurePlayer {
+    name: String!
+    pos: String
+  }
+
+  type RosterTenureJoinCell {
+    seasonEndYear: Int!
+    count: Int!
+    players: [RosterTenurePlayer!]!
+  }
+
+  type RosterTenureRosterRow {
+    name: String!
+    pos: String
+    joinSeason: Int!
+  }
+
+  type RosterTenureTeam {
+    key: String!
+    name: String!
+    color: String!
+    conference: String!
+    joinCells: [RosterTenureJoinCell!]!
+    roster: [RosterTenureRosterRow!]!
+    totalPlayers: Int!
+    earliestJoin: Int!
+  }
+
+  type RosterTenureYearBlock {
+    year: Int!
+    teams: [RosterTenureTeam!]!
+  }
+
+  type RosterTenureDocument {
+    columnSeasons: [Int!]!
+    dataYears: [Int!]!
+    generatedAt: String
+    byYear: [RosterTenureYearBlock!]!
+  }
 `;
